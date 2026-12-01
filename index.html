@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d1b" />
+  <meta name="description" content="OBITO ENDLESS RUNNER - a 3D endless runner game." />
+  <title>OBITO ENDLESS RUNNER</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">O</span><div><strong>OBITO</strong><small>ENDLESS RUNNER</small></div></div>
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle sound">♫</button>
+    </header>
+
+    <section id="home-screen" class="screen active">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> INFINITE RUN. ONE CHANCE.</div>
+        <h1>OBITO<br><span>ENDLESS RUNNER</span></h1>
+        <p>Dodge the city. Collect the coins.<br>Beat your own record.</p>
+        <div class="home-stats">
+          <div><small>BEST SCORE</small><strong id="home-best">0</strong></div>
+          <div><small>TOTAL COINS</small><strong id="home-coins">0</strong></div>
+        </div>
+        <button id="play-btn" class="primary-btn">START RUN <span>➜</span></button>
+        <button id="how-btn" class="text-btn">HOW TO PLAY</button>
+      </div>
+      <div class="bottom-credit">Developed By Binay x Obito</div>
+    </section>
+
+    <section id="how-screen" class="screen panel-screen">
+      <div class="panel">
+        <button class="close-btn" data-close="how-screen">×</button>
+        <div class="eyebrow">QUICK GUIDE</div>
+        <h2>HOW TO PLAY</h2>
+        <div class="guide-row"><b>← →</b><span>Swipe left or right to change lanes</span></div>
+        <div class="guide-row"><b>↑</b><span>Swipe up to jump over barriers</span></div>
+        <div class="guide-row"><b>↓</b><span>Swipe down to slide under gates</span></div>
+        <div class="guide-row"><b>●</b><span>Collect gold coins and survive as long as possible</span></div>
+        <button class="primary-btn" data-close="how-screen">GOT IT</button>
+      </div>
+    </section>
+
+    <section id="game-hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-card"><small>SCORE</small><strong id="score">0</strong></div>
+        <div class="hud-card coin-card"><small>COINS</small><strong id="run-coins">0</strong></div>
+      </div>
+      <button id="pause-btn" class="pause-btn" aria-label="Pause">Ⅱ</button>
+    </section>
+
+    <section id="pause-screen" class="screen panel-screen">
+      <div class="panel">
+        <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2>
+        <button id="resume-btn" class="primary-btn">RESUME</button>
+        <button id="restart-pause-btn" class="secondary-btn">RESTART RUN</button>
+        <button id="home-pause-btn" class="text-btn">HOME</button>
+      </div>
+    </section>
+
+    <section id="gameover-screen" class="screen panel-screen">
+      <div class="panel">
+        <div class="eyebrow">RUN COMPLETE</div><h2>GAME OVER</h2>
+        <div id="new-record" class="record hidden">✦ NEW PERSONAL BEST ✦</div>
+        <div class="result-grid">
+          <div><small>YOUR SCORE</small><strong id="final-score">0</strong></div>
+          <div><small>COINS THIS RUN</small><strong id="final-coins">0</strong></div>
+          <div><small>BEST SCORE</small><strong id="final-best">0</strong></div>
+        </div>
+        <button id="again-btn" class="primary-btn">RUN AGAIN <span>➜</span></button>
+        <button id="home-over-btn" class="text-btn">BACK TO HOME</button>
+      </div>
+    </section>
+
+    <div id="rotate-hint" class="rotate-hint hidden"><div class="phone-icon">▯</div><b>ROTATE YOUR DEVICE</b><span>Play in landscape for the best experience</span></div>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
